@@ -1,0 +1,35 @@
+Aim: Deploy Service Manager and SQL Server Reporting Services for a 2 Computer Scenario.
+
+Step 1: We have to establish a connection with a Domain Controller and a User ( SQLSERVER)
+
+Step 2: Installing SQL Server 2016 in VM 2
+Within your Cloud Management Server Click on SQL Server 2016 iso.
+In VM 2 SQL server installation is same as Practical 1 so refer that
+
+• Install Microsoft Report Viewer
+To install Microsoft Report Viewer Click on Given Link Install Microsoft Report Viewer
+Redistributable
+• Install Microsoft .NET 3.5 framework
+• Go to the StudentVm2->Server Manager
+• Click on Add roles and features
+
+• After the Installation Following Setup:
+o Microsoft Report Viewer
+o Microsoft SQL Server 2014
+o Microsoft .NET 3.5 framework
+• Click on Check pre-requisites again, the error will be solved and Click Next
+
+Step 3: Installing SQL Server Reporting Services
+• Click on the SQLSERVERREPORTINGSERVICES installer
+• Select Service Account, within service account in Use built-in account Select . Network Service and Click Apply
+• Select Web Service URL, Change the Virtual Directory Value to ReportServer1 and Click Apply
+• Select Database and Click on Change Database
+• Change Database name to ReportServer1 and Click Next
+• Select Web Portal URL and keep a copy of the url on which your reports will be
+shown.
+• Within your VM’s Directory create a new folder named Backup
+• Select Encryption Keys and Click on Backup
+• Browse the folder that you just created and save a new file under any name (Here it is
+ReportServer1) and give it a password and Click Ok
+• Click on Finish
+• Now within your SSMS you can see the new database that has been created

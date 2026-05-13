@@ -1,0 +1,54 @@
+Install and Deploy DPM
+
+Installing DPM
+Pre-requisites:
+• Domain Controller (Here Domain Controller Name Winserv(New))
+• User Containing SQL Server (Here User Name SQLPRACTICAL5)
+
+Step 1: We will be using the same Domain Controller created in Practical 2 and only have to
+create a new User VM.
+• Open VMware Workstation and Click on Create a New Virtual Machine.
+• Select Custom and Click on Next.
+Create a VM and refer practical 1
+And install SQL SERVER on VM
+
+Step 7: Creating and initializing iSCSI Disk Storage
+The following steps have to be executed in the Domain Controller:
+• Open Server Manager and Click on File and Storage Services
+• Within File and Storage Services Click on iSCSI and Click on To install iSCSI
+Target Server, Start the Add Roles and Features Wizard
+• Click on To create an iSCSI virtual disk, start the New iSCSI Virtual Disk Wizard
+• Select Type a Custom path and Click on Browse
+Create New Folder and Give Name DPM 
+Select DPM Folder
+Give iSCSI Virtual Disk Name (Here it is Storage 1) and Click on Next
+Give iSCSI Virtual Disk Size: 10 GB and Select Fixed size and Click on Next 
+Enter Target Name and Access (Here it is EDTECH.EDTECH.COM) and Click 
+on Next 
+
+Step 8 : • Within Server Manager Click on Tools and Select iSCSI Initiator
+• Within iSCSI Initiator Click on Configuration
+• After Click on Change and paste IQN value from the Domain Controller and Click Ok
+• Now Click on Targets and Enter the Target Name (Here it is EDTECH.COM) Domain Controller and Click on Quick Connect
+• Confirm the connection on the iSCSI Server on the Domain Controller
+• It Show Virtual Disk Target Connected.
+
+Step 8: Creating Disk Storage in SCDPM
+• There are a few modification that need to be made to the SCDPM VM
+• Shutdown the VM
+• Click on Edit virtual machine settings
+Now within Edit virtual machine settings Click on Add 
+Select Hard Disk and Click Next
+Select SCSI and Click Next 
+• Select Store virtual disk as a single file and Click Next
+• Click on Finish
+• Click on Ok and Check if the hard is detected by the VM
+• Now Turn On the VM and Open Server Manager Click on Tools
+Note: This is to be done in the Administrator and not as SCDPM
+• In Tools Click on Computer Management , • Keep default values and Click on Next
+
+• After the volume is created change the user back to SCDPM and Run SCDPM
+• Click on Add
+• Select volume E and Click Add, then Name the Storage (Here it is SCDPM VOLUME) and Click Ok
+• The Storage has been created
+• SElect default values for all settings

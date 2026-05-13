@@ -1,0 +1,33 @@
+Deploy and Manage SDN infrastructure using SCVMM 2019.
+
+• SCVMM from practical 1
+4-A: Deploying Network Controller
+
+Step 1: Create a Logical Network
+• Open SCVMM and Click on the Fabric Tab and Select Networking, within
+Networking Right-Click on Logical Network and Select • • Create Logical Network
+And Specify a name for the logical Network (Here it is: Logical_Network) and Click on Next
+• Select One-connected network and Tick both Allow new VM networks created on the logical network to use network virtualisation and Click on Next
+• Click on Add and Select Hostgroup and Click on Insert Now and type in the VLAN number and an IP Address and Click on Next
+
+Step 2: Creating IP Pools
+• Right-Click on Logical Network and Select Create IP Pool
+• Name it Pool and Make sure the Logical Network you just created has been selected and Click on Next
+• In IP Address range Change the Starting IP Address to 192.168.29.100 and Ending IP Address Range to 192.168.29.110 and Click 0n Next
+Within Default Gateway Click on Insert and Enter the IP Address 192.168.29.1 and 
+Keep the metric as Automatic and Click on Next
+• In DNS, within DNS Server address in the order of use Click on Insert and Type inthe IP Address 192.168.29.9 and Click on Next
+
+
+Step 3: Creating Logical Switch
+• In Networking, Right-Click on Logical Switch and Select Create Logical Switch
+Name the Switch and Select No Uplink Team and Click on Next
+• Click on Add, in port classification Select Medium bandwidth and Select Include a
+Hyper-V virtual network adapter port profile in this virtual port and Select Medium bandwidth adapter and Click on Ok
+• Click on Add Give the Name (Here it is Uplink) and In Network sites: Check Logical_ Network_0 and then Click on New virtual network adapter
+
+Step 4: Setting up the Security Certificate
+• In your Windows Run type in certlm.msc and Click On Ok
+• Now Click on Personal and Select Certificate and within Certificate, Right-Click on EDTECH.EDTECH.COM and msstrgsvc and Click All tasks and Click Export
+• Select Yes, export the private key and Click on Next
+

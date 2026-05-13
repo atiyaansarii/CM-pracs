@@ -1,0 +1,170 @@
+Managing Hyper-V Environment with SCVMM 2012
+• Create and Manage Cloud using SCVMM 2019
+• Deploy a guarded host fabric using Microsoft SCVMM 2019
+
+Aim: Managing Hyper-V Environment with SCVMM 2012
+
+Step 1: Creation of Virtual Machine (Windows Server 2016)
+Open VMware Workstation Pro and Click on Create a New VM
+{   Keep the Hardware Compatibility as default and click on Next }
+Click on the Browser and select the Windows Server iso file from the directory. 
+Leave this Windows Server as default pop-up open click on ok and click Next.
+Name the Virtual Machine: Windows Server 2016 and click on Next.
+ Select Firmware Type BIOS and click on Next.
+Change the RAM to 4096 MB and click on Next. 
+Select Network Type NAT and click on Next.
+ Select LSI Logic SAS and click on Next.
+Select a create a new virtual disk and click on Next. 
+
+Step 2: Select Custom (advanced)
+
+Step 3: Select Config to Create VM
+
+Step 4: Before Power on the virtual machine :
+• Click on the Edit Virtual Machine Settings
+* In Virtual Machine Setting go to Hardware and click on Floppy and uncheck the
+connect at power on
+Step 5 : Now Power on the virtual machine.
+
+Step 6 : Select Windows Server 2016 Datacenter Evaluation (Desktop Experience x 64)
+And click on Next
+
+Step 7: Set your password and click on finish
+
+Step 8: Within Windows Server open Server Manager
+
+Step 9: Installing Hyper-V
+• Within Server Manager Click on Add roles and features
+• Keep default setting and click on Next
+• Click install after installation of hyper-v restart the virtual machine.
+
+Step 10: Now Adding Active Domain Directory Services
+• Within Server Manager click on add roles and features
+• In installation type select: Role-based or feature-based installation
+• Click on Next
+Select Hyper-V and Click Add Features and Click Next
+Select Failover Clustering and click on add feature and click Next 
+• Make sure Group Policy Management also selected
+ In Network adapters: check Ethernet0 and click Next
+Select Allow this server to send and receive live migrations of virtual machines 
+And Click Next 
+
+• In Server Roles Click on Active Directory Domain Services a pop-up will appear
+Click Add Features
+• In features selection select .NET Framework 3.5 Features and click on Next
+
+Step 11: Change Server Name
+• Open Server Manager Click on Local Server
+• In System Properties Click on Computer Name and click change
+• Click on Computer name: At the Computer Name/Domain Changes window 
+enter a name for your computer Here it is “StudentServer” and click on OK.
+• Then click on “Apply” button at the System Properties window.
+• Then VM require restart.
+
+Step 12: Disable Firewall
+• Within Server Manager click on Local Server and click on Firewall
+Click Turn Windows Firewall On or Off and Select Turn off windows Firewall for 
+both Public and Private. Then Click OK
+
+Step 13: Domain Creation
+• After the restart open Server Manager. Go to the Notification flag as it will be
+showing a warning sign.
+• In the Post-deployment configuration notification click on the given link “Promote
+this server to a domain controller”
+This opens the Active Directory Domain Services Configuration Wizard, Select 
+Add a forest option, enter a name for the new domain (here it is STUDENT.COM) 
+and Click Next
+Enter a password for the domain (keep it same as the administrator password, 
+recommended). Click on Next 
+ At DNS Options click on Next Click on install 
+
+
+Step 14: Installing and Configuration SQL Server
+• Drag and drop the required file for the practical into the VM
+• Mount the SQL Server iso file
+The SQL Server Installation Center Open Click on Installation.
+Within Installation Select New SQL Server stand-alone installation or add features to an existing installation
+• Select Default instance and Click on Next
+• Keep the default value and click on Next
+ Install Rules which should pass with only a few warnings and click on Next
+In Feature Selection select the features given below: 
+1. Database Engine Services 
+2. Reporting Services – Native 
+3. Reporting Services SharePoint 
+4. Reporting Services Add-in for SharePoint products 
+5. Client Tools Connectivity 
+• After Feature Selection Click on Next 
+
+Step : Installing ADK-setup 2016 (Windows Toolkit) 
+• run the ADK setup
+Select the following feature: 
+Deployment Tools 
+Windows Preinstallation Environment (Windows PE) 
+Windows Performance Toolkit 
+
+Step 15: Installing SQL Server Management Studio
+• Run the SSMS setup
+• Click on install
+Click on Restart 
+
+Step 16 : Creation of User
+• Open Server Manager Click on Tools Within Tools Select Active Directory Users and Computers
+Now Right Click on Managed Service Accounts and Select New 
+• Within New Select User 
+New Object-User 
+• Enter a Username (Here it is Username is VMMService) on both First name and 
+User logon name and click on Next 
+• Now VMMService will show up under Active Directory Users and Computer
+Now Right-Click on VMMService and Select Add to a Group 
+
+Step 38: Connecting SQL Server to Window Server
+Launch SQL Server Management Studio. 
+
+Step 17: Creating Object in ADSI Edit
+• Open Server Manager Click on Tools ADSI Edits
+
+Step 41: Creation Logical Network
+Click on Fabric 
+• Click on Networking 
+• Within Networking right click on Logical Network and Select Create Logical 
+Network 
+
+Step 44: Create Logical Switches 
+• In SCVMM Click on Fabric 
+• Within Fabric Click on Networking 
+• Within Networking Right-Click on Logical Switches and Select Create Logical 
+Switch
+
+Step 45: Create Hyper-V Hosts and Clusters 
+• In SCVMM Click on Fabric 
+• Right Click on All Hosts and Select Add Hyper-V Hosts and Clusters
+
+
+Step 18: Creating IP Pools
+• Now in SCVMM on the Top Click on Create
+• Within Create Click on Create IP Pool
+• Specify the IP address pool name and logical network Here Name is Pool
+• And Make Sure Logical Network is Subnet
+• Click on Next
+
+Step 19: Create IP Port Profile
+• In SCVMM Click on Fabric
+• Within Fabric Click on Networking
+• Within Networking Right Click on Port Profiles and Select Create Hyper-V Port
+Profile
+
+Step 20: Add Windows iso to SCVMM
+• In SCVMM Click on Library
+• Within Library Click on Library Servers
+• Within Library Servers Click on Domain Name (Here it is
+StudentServer.Student.COM)
+• Within that Click on MSSCVMMLibrary
+• On Top Click the Import Physical Resource
+
+
+• Pre-requisite: Create a Cloud and Create a Server on a Host Group (Here it is
+EDTECH)
+• Now within your Host Group Right-Click on EDTECH and Select Properties
+• Within properties Select Host Guardian Service and Select Enable Host Guardian
+Hyper-V Support and use the URLs configured as global settings in VMM and
+Click Ok

@@ -1,0 +1,77 @@
+6A: Manage Orchestrator Servers-1 
+Note: Establishing a connection with the User VM and Domain Controller by connecting the 
+User VM to the Domain Controller’s Workgroup 
+
+Pre-requisites: 
+Domain Controller (Here Domain Controller Name Winser (New)) 
+User Server (Here User Name SCO_PRAC6) 
+Step 1: Creation Of User (SCO_PRAC6) 
+• To create a User first we require the Active Directory Domain Service which can be 
+added through the Server Manager 
+• Open Server Manager and Click on Add Roles and Features 
+• Select Role-based or Feature-based installation and Click Next 
+• Select Active Directory Domain Service and Click on Add Feature and Click on 
+Next
+• Select the following feature and Click on Next (.net frameweok 3.5,group policy,4.6)
+• Add the User to the Domain Group, Right Click on SCDPM and Select Add to a 
+group 
+• Type in Administrator and Click on Check Names and Click on Ok 
+
+Step 2: View or modify the permissions of a runbook 
+• Open Runbook Designer
+• Runbook Designer Window Open
+• In the Runbook Designer, in the Connections pane, select the Runbooks folder. 
+• In the Runbook Designer Design workspace, right-click the tab for a runbook to 
+select Permissions. 
+• To give another user or security group access to the runbook, select the Add 
+button.
+• select the user or security group from the local computer or from the domain. 
+• Here in Window Type SCO and Click on Check Names 
+• Here We Can See new user SCO Added to the Runbook. 
+• Now this user has access to run, start, stop, view, and change runbooks at either the 
+folder level or the individual runbook level. 
+• To close the Permissions for Runbook dialog and save any changes, select OK 
+
+6A-2: Create a benchmark runbook 
+Step 3: Create a runbook that can be used to benchmark your Orchestrator environment 
+• Create a New Runbook 
+• Add a Compare Values activity from the Standard Activity palette. 
+• Double-click the activity to configure it. 
+• Select the General tab and configure this activity to compare strings (the default 
+value).
+• Select the Details tab, enter the value STRING in the Test box and select is empty.
+• Right-click the activity and select Looping.
+• Select the Enable checkbox and enter the number 0 (zero) for Delay between 
+attempts. 
+• Select the Exit tab and Click on Compare Values
+• check the Show Common Published Data checkbox, and select Loop: Number of 
+attempts.
+• Click on equals value
+• Enter the number 10. 
+• Select OK to save this change. 
+• Add a Delate Line and Insert Line activity from the Standard Activity palette.
+• Select the Details Tap Within Details Click on File Select SCO-TEXT.txt From 
+Desktop. 
+• Click on File encoding Select ASCII 
+• Within Delete Enter the line number of the text that you want to delete from the 
+SCO-TEXT.txt file (Here line number 2)
+
+6B-3: Change Orchestrator user groups 
+Step 9: We can change the Orchestrator Users group by using the PermissionsConfig 
+tool, which is located on the management server in <InstallDir>\Management Server. 
+• Open Management Server File On CMD 
+Type Following Code: 
+• PermissionsConfig.exe 
+• PermissionsConfig -OrchestratorUsersGroup Administrator -OrchestratorUser 
+SCO [-remote] 
+• PermissionsConfig.exe -help 
+
+6B-4: Computer groups 
+Step 10: Add a computer group 
+• Open Runbook and then Right-Click on Computer Groups and Click on New 
+then Select Computer Groups 
+• In the New Computer Group dialog box, on the General tab, in the Name and 
+Description boxes, type a EDTECH_SCO 
+• Click on Contents tab and then Click on Add
+• Enter the name of the computer that you are adding (Here Computer Name WIN
+BFN7GT8LDD6). Click OK to add the computer.

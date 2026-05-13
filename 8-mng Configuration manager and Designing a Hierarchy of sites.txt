@@ -1,0 +1,56 @@
+Managing Services with Configuration manager and Designing a Hierarchy of sites using Microsoft End Point Configuration Manager
+
+Pre-requisites: 
+Domain Controller (Here Domain Controller Name: Winser (New)) 
+User Server (Here User Server Name: SCCM_USER PRACTICAL 8) 
+System Center Configuration Manager 
+SQL Server 2016 
+MS SQL Management Studio 
+Windows ADK 1903 and Windows PE add-on 
+
+Step 1: Step 1: We will be using the same Domain Controller created in Practical 2 and only 
+have to create a new User VM. 
+• Open VMware Workstation and Click on Create a New Virtual Machine. 
+• Select Custom and Click on Next. 
+
+• Tick on the 3 permissions General, Property-specific and Creation/deletion of 
+specific child objects. Under Permissions tick on Full Control and click Next. 
+
+Step 5: Extending Active Directory Schema for SCCM_USER PRACTICAL 8 
+• Open you SCCM Folder and Select the sccm setup Folder
+Open SMSSETUP
+Click on BIN 
+• Within BIN Select the x64 folder, Now within the x64 folder Select Extadsch.exe
+Type CMD
+Open the file using command prompt
+ • To confirm the extension, go to your C: Directory and Open the ExtADSch.txt 
+file 
+
+
+Step 8: Install Web Server (IIS) Role and other Features 
+• Open Server Manager and then Click on Add roles and features 
+• Select Role-based or Feature-based installation and Click Next 
+• Select .NET Framework 3.5 and Background Intelligent Transfer Service (BITS) and Remote Differential Compression Click Next  After Selecting Above Feature Click on Next 
+In the Add Roles and Feature Wizard > Confirm installation selection page, review the 
+Roles and Features selected: 
+• Click Install 
+
+
+Step 9: Installing and Configuring SQL Server 2016 
+• Open your sql 2016 folder 
+• Select Specify a free edition and Click on Evaluation and Click Next 
+• In Feature Selection Click on Database Engine Services and Click Next 
+• Type in the credentials of your User account (Here User account name:  EDTECH.COM\SCCMUSER) and Click Next 
+
+
+Step 10: Installing SQL Server Management Studio 18 
+ • Within Your SCCM Folder Double-Click on SSMS-Setup-ENU 
+• Open Microsoft SQL Server Management Studio 18 
+• After restarting the system Launch SQL Server Management Studio 18 and 
+Click Connect 
+• Click on Install 
+• It will start installing features 
+After Setting up Click Install, Once the installation is complete Click on Close 
+Now it show on the SCCM Dashboard 
+
+

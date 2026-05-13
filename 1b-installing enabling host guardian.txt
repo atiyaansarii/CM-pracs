@@ -1,0 +1,11 @@
+Step 1: Adding the Host Guardian Role in Roles and Features 
+• Open Server Manager and Click on Add Roles and Features
+Select Host Guardian Service and Click Add Features 
+Select the following feature and Click on Next
+
+After restarting open the System Center 2019 Virtual Machine Manager Select 
+Use current Microsoft Windows session identity and Click on Connect
+
+On the dashboard Click on Settings and Select Host Guardian Service Settings
+
+

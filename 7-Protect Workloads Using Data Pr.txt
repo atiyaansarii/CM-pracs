@@ -1,0 +1,27 @@
+Aim: Protect Workloads Using Data Protection Manager. 
+
+Pre-requisites: 
+Hyper-V 
+Domain Controller (Here Domain Controller Name is: prac1) 
+User (Here User Name is: SQLPRACTICAL) 
+	
+Step 1: Installing Hyper-V Same a s Practical6
+
+
+Step 3: Back up SQL Server with DPM 
+• Open SQL Server Manager Studio 
+• Click on Connect 
+• Right-Click on Database and Select New Database 
+* Create A New Db
+• Select Group Members, select the SQL Server instances on the server you want to 
+Protect Here Click on EDTECH and Click on ALL SQL Servers Within ALL  . SQL Servers Select Student_DB. 
+• Creation of Protection Group Succeeded 
+• Click on Close 
+• Here we can see Replica of System State Created 
+
+
+Step 5: Back up file data with DPM 
+• Open SQL Server Manager Studio 
+• Keep the default values and Click on Next 
+and the backup system will be crated
+
